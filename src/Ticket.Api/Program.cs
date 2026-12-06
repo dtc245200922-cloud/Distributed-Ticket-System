@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("TicketDb")
     ?? throw new InvalidOperationException("Missing ConnectionStrings:TicketDb");
 builder.Services.AddDbContext<TicketDbContext>(o => o.UseNpgsql(connectionString));
+builder.Services.AddHostedService<PendingBookingPublisher>();
 var app = builder.Build();
 await DatabaseSetup.InitializeAsync(app.Services, app.Logger);
 
